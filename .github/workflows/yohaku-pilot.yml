@@ -1,13 +1,13 @@
 name: Yohaku pilot check
 on:
   push:
-    branches: ['veerubhai/yohaku-ci-pilot-j5krwm4j']
+    branches: ['veerubhai/yohaku-phone-demo-vrkkdzlj']
   pull_request:
-    branches: ['veerubhai/yohaku-ci-pilot-j5krwm4j']
+    branches: ['veerubhai/yohaku-phone-demo-vrkkdzlj']
 permissions:
   contents: read
 jobs:
-  decimal-square-root:
+  square-root-regression:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
