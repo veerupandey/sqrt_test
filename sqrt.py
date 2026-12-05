@@ -10,11 +10,15 @@ Options:
 
 from docopt import docopt
 import math
+import sys
 
 opt = docopt(__doc__)
 
 def main(number):
   number = float(number)
+  if number < 0:
+    print("Error: expected a non-negative number", file=sys.stderr)
+    raise SystemExit(2)
   print(math.sqrt(number))
     
 
