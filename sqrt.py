@@ -10,11 +10,21 @@ Options:
 
 from docopt import docopt
 import math
+import sys
 
 opt = docopt(__doc__)
 
 def main(number):
-  number = int(number)
+  try:
+    number = float(number)
+  except (TypeError, ValueError):
+    print("Error: number must be a finite, non-negative value", file=sys.stderr)
+    raise SystemExit(2)
+
+  if not math.isfinite(number) or number < 0:
+    print("Error: number must be a finite, non-negative value", file=sys.stderr)
+    raise SystemExit(2)
+
   print(math.sqrt(number))
     
 
