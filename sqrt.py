@@ -8,15 +8,26 @@ Options:
 --n=<n>    Number for which the square root should be calculated
 """
 
-from docopt import docopt
 import math
+import sys
 
-opt = docopt(__doc__)
+from docopt import docopt
+
 
 def main(number):
-  number = int(number)
-  print(math.sqrt(number))
-    
+    try:
+        number = float(number)
+    except (TypeError, ValueError, OverflowError):
+        print("Error: n must be a finite, non-negative number", file=sys.stderr)
+        raise SystemExit(2)
+
+    if not math.isfinite(number) or number < 0:
+        print("Error: n must be a finite, non-negative number", file=sys.stderr)
+        raise SystemExit(2)
+
+    print(math.sqrt(number))
+
 
 if __name__ == "__main__":
-  main(opt["--n"])
+    opt = docopt(__doc__)
+    main(opt["--n"])
